@@ -303,6 +303,8 @@ def main():
 
     has_tag = any(d['oversized'] for d in result['pieces'])
     headers = ['件号', '名称', '实际重量(kg)', '体积(m³)', '体积重量(kg)', '计费重量(kg)']
+    if pricing:
+        headers.append('单件运费')
     if has_tag:
         headers.append('备注')
     rows = []
@@ -317,6 +319,9 @@ def main():
             f"{d['volumetric_weight']:.2f}",
             f"{d['billing_weight']:.2f}",
         ]
+        if pricing:
+            pp = calculate_price(d['billing_weight'], pricing)
+            row.append(f"{pp['total']:.2f}")
         if has_tag:
             row.append("超长超重" if d['oversized'] else "")
         rows.append(row)
