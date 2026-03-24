@@ -1,0 +1,4 @@
+*.yaml
+*.sh
+__pycache__
+.*_opencode
